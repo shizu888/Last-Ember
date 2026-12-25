@@ -1,0 +1,14 @@
+# Godot engine binary folder
+Godot_v4.8-stable_win64.exe/
+
+# Godot 4 cache & local files
+.godot/
+*.translation
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Temp generation candidates & raw external audio packs
+美术资产/_gflow_work/
+音频资产/

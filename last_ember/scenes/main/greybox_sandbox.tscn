@@ -1,0 +1,152 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/greybox_sandbox.gd" id="1_sandbox"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sparring_dummy.tscn" id="3_dummy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1600, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(20, 400)
+
+[node name="GreyboxSandbox" type="Node2D"]
+script = ExtResource("1_sandbox")
+
+[node name="MainCamera" type="Camera2D" parent="."]
+position = Vector2(0, -10)
+zoom = Vector2(3, 3)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="ViewportFrame" type="ColorRect" parent="World"]
+offset_left = -360.0
+offset_top = -190.0
+offset_right = 360.0
+offset_bottom = 170.0
+color = Color(0.08, 0.11, 0.14, 1)
+
+[node name="GroundBody" type="StaticBody2D" parent="World"]
+position = Vector2(0, 106)
+collision_layer = 1
+collision_mask = 0
+
+[node name="GroundCollision" type="CollisionShape2D" parent="World/GroundBody"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="GroundVisual" type="ColorRect" parent="World/GroundBody"]
+offset_left = -800.0
+offset_top = -16.0
+offset_right = 800.0
+offset_bottom = 16.0
+color = Color(0.14, 0.18, 0.21, 1)
+
+[node name="GroundTopLine" type="ColorRect" parent="World/GroundBody"]
+offset_left = -800.0
+offset_top = -16.0
+offset_right = 800.0
+offset_bottom = -14.0
+color = Color(0.42, 0.52, 0.58, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-310, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(310, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Player" parent="World" instance=ExtResource("2_player")]
+position = Vector2(-90, 90)
+
+[node name="SparringDummy" parent="World" instance=ExtResource("3_dummy")]
+position = Vector2(80, 90)
+
+[node name="UiLayer" type="CanvasLayer" parent="."]
+
+[node name="DebugPanel" type="PanelContainer" parent="UiLayer"]
+offset_left = 36.0
+offset_top = 28.0
+offset_right = 1360.0
+offset_bottom = 156.0
+
+[node name="Margin" type="MarginContainer" parent="UiLayer/DebugPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="UiLayer/DebugPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StateLabel" type="Label" parent="UiLayer/DebugPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 22
+text = "状态: 待机"
+
+[node name="EventLabel" type="Label" parent="UiLayer/DebugPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.62, 0.28, 1)
+theme_override_font_sizes/font_size = 20
+text = "战斗事件提示"
+
+[node name="HintLabel" type="Label" parent="UiLayer/DebugPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.74, 0.78, 0.9)
+theme_override_font_sizes/font_size = 17
+text = "操作提示"
+
+[node name="AreaBannerPreview" type="Control" parent="UiLayer"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_top = 110.0
+offset_right = -70.0
+offset_bottom = 420.0
+grow_horizontal = 0
+
+[node name="AccentLine" type="ColorRect" parent="UiLayer/AreaBannerPreview"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 8.0
+offset_right = 38.0
+offset_bottom = 260.0
+color = Color(0.75, 0.22, 0.18, 0.85)
+
+[node name="MainTitle" type="Label" parent="UiLayer/AreaBannerPreview"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 0.0
+offset_right = 104.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 0.92)
+theme_override_font_sizes/font_size = 44
+text = "焦
+门
+雨
+道"
+
+[node name="SubTitle" type="Label" parent="UiLayer/AreaBannerPreview"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 16.0
+offset_right = 30.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(0.72, 0.74, 0.76, 0.8)
+theme_override_font_sizes/font_size = 18
+text = "赤
+烬
+阁"

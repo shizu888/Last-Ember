@@ -1,0 +1,270 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/level_01.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ashen_disciple.tscn" id="3_disciple"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/halberd_guard.tscn" id="4_guard"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/furnace_warden.tscn" id="5_warden"]
+[ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/ui/area_banner.gd" id="7_banner"]
+[ext_resource type="Script" path="res://scripts/ui/whisper_subtitle.gd" id="8_whisper"]
+[ext_resource type="Script" path="res://scripts/ui/death_overlay.gd" id="9_death"]
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="10_title"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="11_pause"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/furnace_master.tscn" id="12_boss"]
+[ext_resource type="Script" path="res://scripts/ui/cutscene_player.gd" id="13_cutscene"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_z1"]
+size = Vector2(1560, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_z2"]
+size = Vector2(1260, 188)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_z34"]
+size = Vector2(2300, 196)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_world_wall"]
+size = Vector2(24, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(16, 360)
+
+[node name="Level01" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="MainCamera" type="Camera2D" parent="."]
+position = Vector2(280, -52)
+zoom = Vector2(3, 3)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="FloorZ1" type="StaticBody2D" parent="World"]
+position = Vector2(780, 90)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FloorZ1"]
+shape = SubResource("RectangleShape2D_floor_z1")
+
+[node name="Slope1" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="World/Slope1"]
+polygon = PackedVector2Array(1560, 0, 1600, -8, 1600, 180, 1560, 180)
+
+[node name="FloorZ2" type="StaticBody2D" parent="World"]
+position = Vector2(2230, 86)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FloorZ2"]
+shape = SubResource("RectangleShape2D_floor_z2")
+
+[node name="Slope2" type="StaticBody2D" parent="World"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="World/Slope2"]
+polygon = PackedVector2Array(2860, -8, 2900, -16, 2900, 180, 2860, 180)
+
+[node name="FloorZ34" type="StaticBody2D" parent="World"]
+position = Vector2(4050, 82)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FloorZ34"]
+shape = SubResource("RectangleShape2D_floor_z34")
+
+[node name="WorldLeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-12, -120)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldLeftWall"]
+shape = SubResource("RectangleShape2D_world_wall")
+
+[node name="WorldRightWall" type="StaticBody2D" parent="World"]
+position = Vector2(5212, -120)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldRightWall"]
+shape = SubResource("RectangleShape2D_world_wall")
+
+[node name="Gates" type="Node2D" parent="World"]
+
+[node name="EliteLeftGate" type="StaticBody2D" parent="World/Gates"]
+position = Vector2(1760, -188)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Gates/EliteLeftGate"]
+shape = SubResource("RectangleShape2D_gate")
+disabled = true
+
+[node name="MistVisual" type="ColorRect" parent="World/Gates/EliteLeftGate"]
+visible = false
+offset_left = -6.0
+offset_top = -180.0
+offset_right = 6.0
+offset_bottom = 180.0
+color = Color(0.82, 0.20, 0.14, 0.65)
+
+[node name="EliteRightGate" type="StaticBody2D" parent="World/Gates"]
+position = Vector2(2800, -188)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Gates/EliteRightGate"]
+shape = SubResource("RectangleShape2D_gate")
+disabled = true
+
+[node name="MistVisual" type="ColorRect" parent="World/Gates/EliteRightGate"]
+visible = false
+offset_left = -6.0
+offset_top = -180.0
+offset_right = 6.0
+offset_bottom = 180.0
+color = Color(0.82, 0.20, 0.14, 0.65)
+
+[node name="BossLeftGate" type="StaticBody2D" parent="World/Gates"]
+position = Vector2(3920, -196)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Gates/BossLeftGate"]
+shape = SubResource("RectangleShape2D_gate")
+disabled = true
+
+[node name="MistVisual" type="ColorRect" parent="World/Gates/BossLeftGate"]
+visible = false
+offset_left = -6.0
+offset_top = -180.0
+offset_right = 6.0
+offset_bottom = 180.0
+color = Color(0.86, 0.22, 0.12, 0.72)
+
+[node name="BossRightGate" type="StaticBody2D" parent="World/Gates"]
+position = Vector2(5080, -196)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Gates/BossRightGate"]
+shape = SubResource("RectangleShape2D_gate")
+disabled = true
+
+[node name="MistVisual" type="ColorRect" parent="World/Gates/BossRightGate"]
+visible = false
+offset_left = -6.0
+offset_top = -180.0
+offset_right = 6.0
+offset_bottom = 180.0
+color = Color(0.86, 0.22, 0.12, 0.72)
+
+[node name="BossSpawnAnchor" type="Marker2D" parent="World"]
+position = Vector2(4600, -16)
+
+[node name="Player" parent="World" instance=ExtResource("2_player")]
+position = Vector2(140, 0)
+z_index = 6
+
+[node name="Enemies" type="Node2D" parent="World"]
+z_index = 5
+
+[node name="Wave1" type="Node2D" parent="World/Enemies"]
+
+[node name="Disciple1" parent="World/Enemies/Wave1" instance=ExtResource("3_disciple")]
+position = Vector2(580, 0)
+
+[node name="Disciple2" parent="World/Enemies/Wave1" instance=ExtResource("3_disciple")]
+position = Vector2(740, 0)
+
+[node name="Disciple3" parent="World/Enemies/Wave1" instance=ExtResource("3_disciple")]
+position = Vector2(900, 0)
+
+[node name="Wave2" type="Node2D" parent="World/Enemies"]
+
+[node name="Guard1" parent="World/Enemies/Wave2" instance=ExtResource("4_guard")]
+position = Vector2(1220, 0)
+
+[node name="Disciple4" parent="World/Enemies/Wave2" instance=ExtResource("3_disciple")]
+position = Vector2(1340, 0)
+
+[node name="Guard2" parent="World/Enemies/Wave2" instance=ExtResource("4_guard")]
+position = Vector2(1460, 0)
+
+[node name="FurnaceWarden" parent="World/Enemies" instance=ExtResource("5_warden")]
+position = Vector2(2420, -8)
+
+[node name="FurnaceMaster" parent="World/Enemies" instance=ExtResource("12_boss")]
+position = Vector2(4600, -16)
+
+[node name="GameUiLayer" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="PlayerHud" type="Control" parent="GameUiLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_hud")
+
+[node name="AreaBanner" type="Control" parent="GameUiLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_banner")
+
+[node name="WhisperSubtitle" type="Control" parent="GameUiLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_whisper")
+
+[node name="OverlayLayer" type="CanvasLayer" parent="."]
+layer = 110
+
+[node name="DeathOverlay" type="Control" parent="OverlayLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_death")
+
+[node name="TitleScreen" type="Control" parent="OverlayLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_title")
+
+[node name="PauseMenu" type="Control" parent="OverlayLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_pause")
+
+[node name="CutscenePlayer" type="Control" parent="OverlayLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_cutscene")
