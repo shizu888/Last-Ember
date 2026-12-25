@@ -13,6 +13,11 @@ config_version=5
 config/name="熄烬 (Last Ember)"
 run/main_scene="res://scenes/level_01/level_01.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0.0588235, 0.0784314, 0.0980392, 1)
+boot_splash/image="res://icon.png"
+boot_splash/fullsize=false
+boot_splash/use_filter=true
 
 [autoload]
 

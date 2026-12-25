@@ -1,0 +1,98 @@
+name: Build Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.8-stable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          curl.exe -L --retry 3 -o godot.zip "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_win64.exe.zip"
+          Expand-Archive -Path godot.zip -DestinationPath godot -Force
+
+      - name: Install Windows export templates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          curl.exe -L --retry 3 -o templates.tpz "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz"
+          $dest = Join-Path $env:APPDATA 'Godot\export_templates\4.8.stable'
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path 'templates.tpz').Path)
+          foreach ($e in $zip.Entries) {
+            if ($e.FullName -match '^templates/(windows_release_x86_64(_console)?\.exe|version\.txt)$') {
+              $target = Join-Path $dest ([System.IO.Path]::GetFileName($e.FullName))
+              [System.IO.Compression.ZipFileExtensions]::ExtractToFile($e, $target, $true)
+            }
+          }
+          $zip.Dispose()
+          Get-ChildItem $dest | Select-Object Name, Length
+
+      - name: Export Windows executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $godot = (Get-ChildItem godot -Recurse -Filter 'Godot_v4.8-stable_win64_console.exe' | Select-Object -First 1).FullName
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          & $godot --headless --path last_ember --export-release 'Windows Desktop' "$PWD\build\Last Ember.exe"
+          if ($LASTEXITCODE -ne 0) { throw "Godot export failed: $LASTEXITCODE" }
+          if (-not (Test-Path 'build\Last Ember.exe')) { throw 'Exported exe missing' }
+
+      - name: Create release zip
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if (-not $tag -or $tag -eq 'main') { $tag = 'dev' }
+          $stage = "stage\LastEmber-$tag-win-x64"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item 'build\Last Ember.exe' "$stage\Last Ember.exe"
+          $lines = @(
+            '《熄烬》Last Ember — 第一关垂直切片（Windows x64）',
+            '',
+            '直接双击 "Last Ember.exe" 即可运行，无需安装 Godot。',
+            '',
+            '操作方式：',
+            '- 移动：A / D 或方向键',
+            '- 跳跃：Space / W',
+            '- 长刀斩击：J 或鼠标左键',
+            '- 进攻弹反：K 或鼠标右键',
+            '- 虚影闪避：L 或 Shift',
+            '',
+            '说明：',
+            '- 第一次运行若出现 Windows SmartScreen 提示，点击“更多信息 → 仍要运行”。',
+            '- 本程序为 Godot 4.8 导出的独立版本，游戏资源已内嵌在 exe 中。',
+            '- 开源仓库：https://github.com/shizu888/Last-Ember',
+            '- 源代码采用 MIT 许可；第三方音效署名与许可见仓库 CREDITS.md。'
+          )
+          Set-Content -Path "$stage\README.txt" -Encoding UTF8 -Value $lines
+          Compress-Archive -Path "$stage\*" -DestinationPath "LastEmber-$tag-win-x64.zip" -Force
+          Get-Item "LastEmber-$tag-win-x64.zip" | Select-Object Name, Length
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LastEmber-win-x64
+          path: LastEmber-*-win-x64.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: LastEmber-*-win-x64.zip
+          generate_release_notes: true

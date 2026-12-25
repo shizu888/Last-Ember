@@ -8,6 +8,8 @@ Godot_v4.8-stable_win64.exe/
 *.bak
 .DS_Store
 Thumbs.db
+build/
+dist/
 
 # Temp generation candidates & raw external audio packs
 美术资产/_gflow_work/

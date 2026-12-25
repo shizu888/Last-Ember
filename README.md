@@ -4,6 +4,10 @@
 
 《熄烬》是一款强调「读招 - 弹反 - 闪避 - 处决」节奏的 2D 像素动作游戏。玩家扮演提刀的「斩火人」，穿过暴雨中的赤烬阁外山门、演武廊与断柱长桥，最终在熄烬剑炉前迎战守炉老宗师，完成第一关完整流程。
 
+> **下载 Windows 版**：前往 [Releases](https://github.com/shizu888/Last-Ember/releases) 下载 `LastEmber-v1.0.0-win-x64.zip`，解压后双击 `Last Ember.exe` 即可游玩，无需安装 Godot。
+>
+> 源码下载：仓库页面点击 **Code → Download ZIP**，或 `git clone https://github.com/shizu888/Last-Ember.git`。
+
 ---
 
 ## 游戏内容
